@@ -1,0 +1,47 @@
+{
+  "info": {
+    "name": "Azure Banking Function Tests",
+    "description": "Pruebas para función bancaria desplegada en Azure"
+  },
+  "requests": [
+    {
+      "name": "Test GET - Verificar función activa",
+      "method": "GET",
+      "url": "https://TU-FUNCTION-APP.azurewebsites.net/api/TestEvent",
+      "headers": {},
+      "description": "Prueba simple para verificar que la función responde"
+    },
+    {
+      "name": "Test POST - Evento cuenta creada",
+      "method": "POST", 
+      "url": "https://TU-FUNCTION-APP.azurewebsites.net/api/TestEvent",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "eventType": "Banking.AccountCreated",
+        "accountId": "ACC12345",
+        "customerId": "CUST67890", 
+        "accountType": "Savings",
+        "initialBalance": 1500.00,
+        "timestamp": "2025-08-25T00:15:00.000Z",
+        "description": "Nueva cuenta desde Postman"
+      }
+    },
+    {
+      "name": "Test POST - Evento depósito",
+      "method": "POST",
+      "url": "https://TU-FUNCTION-APP.azurewebsites.net/api/TestEvent", 
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "eventType": "Banking.MoneyDeposited",
+        "accountId": "ACC12345",
+        "amount": 500.00,
+        "description": "Depósito desde Postman",
+        "timestamp": "2025-08-25T00:16:00.000Z"
+      }
+    }
+  ]
+}

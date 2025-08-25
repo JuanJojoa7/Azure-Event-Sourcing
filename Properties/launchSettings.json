@@ -1,0 +1,9 @@
+{
+  "profiles": {
+    "Azure_Event_Sourcing": {
+      "commandName": "Project",
+      "commandLineArgs": "--port 7185",
+      "launchBrowser": false
+    }
+  }
+}
